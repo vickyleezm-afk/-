@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>医美风格确认选片</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">M</span>
+          <div>
+            <h1>医美风格确认</h1>
+            <p>医生顾客共创选片</p>
+          </div>
+        </div>
+
+        <section class="panel compact">
+          <label>顾客姓名</label>
+          <input id="clientName" placeholder="输入顾客姓名" />
+          <label>医生/咨询师</label>
+          <input id="doctorName" placeholder="输入医生姓名" />
+          <label>本次目标</label>
+          <textarea id="goalText" rows="4" placeholder="例如：确认偏自然的皮肤管理风格，避免过度改变五官。"></textarea>
+        </section>
+
+        <section class="panel">
+          <div class="section-title">
+            <span>确认进度</span>
+            <strong id="progressText">0 / 0</strong>
+          </div>
+          <div class="progress">
+            <span id="progressBar"></span>
+          </div>
+          <div class="stats">
+            <div><b id="likedCount">0</b><span>喜欢</span></div>
+            <div><b id="holdCount">0</b><span>待定</span></div>
+            <div><b id="rejectCount">0</b><span>排除</span></div>
+          </div>
+          <button id="resetSession" class="reset-btn">清空本次记录</button>
+        </section>
+
+        <section class="panel">
+          <div class="section-title">
+            <span>项目筛选</span>
+            <button id="clearFilters" class="ghost">清空</button>
+          </div>
+          <div id="projectFilters" class="chips"></div>
+        </section>
+
+        <section class="panel">
+          <div class="section-title">
+            <span>医生建议</span>
+          </div>
+          <div class="advice">
+            <select id="riskLevel">
+              <option>低风险沟通</option>
+              <option>需二次面诊</option>
+              <option>需明确禁忌</option>
+            </select>
+            <textarea id="doctorNote" rows="5" placeholder="写给顾客的确认说明、边界、禁忌或下一步安排。"></textarea>
+          </div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="toolbar">
+          <div class="search-wrap">
+            <span>⌕</span>
+            <input id="searchInput" placeholder="搜索：激光、皮肤、诊所、医生、塑形..." />
+          </div>
+          <div class="segmented" id="statusTabs">
+            <button data-status="all" class="active">全部</button>
+            <button data-status="like">喜欢</button>
+            <button data-status="hold">待定</button>
+            <button data-status="reject">排除</button>
+          </div>
+          <button id="compareBtn" class="tool-btn">对比</button>
+          <button id="exportBtn" class="primary">生成确认单</button>
+        </header>
+
+        <section class="focus-strip">
+          <div>
+            <span class="eyebrow">医生确认路径</span>
+            <h2>先定风格，再定项目边界</h2>
+          </div>
+          <div class="steps">
+            <span>1 选喜欢</span>
+            <span>2 标待定</span>
+            <span>3 写原因</span>
+            <span>4 导出确认</span>
+          </div>
+        </section>
+
+        <section id="gallery" class="gallery" aria-live="polite"></section>
+      </section>
+    </main>
+
+    <dialog id="detailDialog">
+      <div class="dialog-body">
+        <button id="closeDialog" class="icon-btn">×</button>
+        <img id="detailImage" alt="" />
+        <div class="detail-side">
+          <span id="detailProject" class="pill"></span>
+          <h3 id="detailTitle"></h3>
+          <p id="detailStyle"></p>
+          <div class="decision-row">
+            <button data-action="like">喜欢</button>
+            <button data-action="hold">待定</button>
+            <button data-action="reject">排除</button>
+          </div>
+          <label>顾客反馈</label>
+          <textarea id="photoNote" rows="6" placeholder="记录喜欢/不喜欢的原因，例如自然度、轮廓感、肤色、恢复期顾虑。"></textarea>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="summaryDialog">
+      <div class="summary">
+        <button id="closeSummary" class="icon-btn">×</button>
+        <h3>风格确认单</h3>
+        <div id="summaryContent"></div>
+        <button id="copySummary" class="primary">复制确认单</button>
+      </div>
+    </dialog>
+
+    <script src="photos.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
